@@ -1,0 +1,17 @@
+import { auth } from "@/lib/auth"
+import { redirect } from "next/navigation"
+
+export default async function RootPage() {
+  const session = await auth()
+
+  if (!session?.user) {
+    redirect("/login")
+  }
+
+  const role = session.user.role
+  if (role === "admin") redirect("/admin")
+  if (role === "tutor") redirect("/tutor")
+  if (role === "student") redirect("/student")
+
+  redirect("/login")
+}
